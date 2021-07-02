@@ -105,7 +105,9 @@ go to `4jbattle/functions/mapdecider`
 
 Please go to `~/check.mcfunction`
 
+Replace `templatemap` with your map folder name
 
+Replace `1` with your map id
 ```mcfunction
 #Template Map
 execute if score #Store 4j.map matches 1 run function 4jbattle:mapdecider/templatemap/load
