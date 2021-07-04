@@ -65,7 +65,7 @@ Replace `templatemap` with your map folder name
 
 Replace `1` with your map id
 ```mcfunction
-##Respawn in crucible if it is the selected map
+##Respawn in Template Map if it is the selected map
 execute if score #Store 4j.map matches 1 run function 4jbattle:templatemap/join/respawn
 ```
 
@@ -89,14 +89,14 @@ Replace `1` with your map id
 execute if score #Store 4j.map matches 1 run function 4jbattle:templatemap/setup/freeze/surround
 ```
 
-Please go to `~/setup/teleport.surround`
+Please go to `~/setup/teleport/surround.mcfunction`
 
 Replace `templatemap` with your map folder name
 
 Replace `1` with your map id
 ```mcfunction
 ##Template Map
-execute if score #Store 4j.map matches 1 run function 4jbattle:crucible/setup/teleport/surround
+execute if score #Store 4j.map matches 1 run function 4jbattle:templatemap/setup/teleport/surround
 ```
 
 Its now time to edit mapdecider
