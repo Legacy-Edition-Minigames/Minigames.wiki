@@ -8,9 +8,6 @@ Required for functionality:
 * `~/setup/freeze/check.mcfunction`
 * `~/setup/freeze/stop.mcfunction`
 * `~/setup/freeze/surround.mcfunction`
-* `~/setup/freeze/random/load.mcfunction`
-* `~/setup/freeze/random/run.mcfunction`
-* `~/setup/freeze/random/setup.mcfunction`
 * `~/setup/teleport/check.mcfunction`
 
 Optional for debug mode: 
@@ -24,7 +21,7 @@ For Surround TP:
 * `~/setup/freeze/surround.mcfunction`
 * `~/setup/teleport/surround.mcfunction`
 
-For Random TP, put in the coordinates for the center of your map in `~/setup/freeze/random/load.mcfunction` (chunks must be loaded for random spawnpoints to work)
+Random TP will be handled later.
 
 Now we can proceed to the game folder.
 
@@ -67,6 +64,18 @@ Replace `1` with your map id
 ```mcfunction
 ##Respawn in Template Map if it is the selected map
 execute if score #Store 4j.map matches 1 run function 4jbattle:templatemap/join/respawn
+```
+
+Please go to `~/setup/freeze/random/load.mcfunction`
+
+Replace `templatemap` with your map folder name
+
+Replace `1` with your map id
+
+Replace `x y z` with the coordinates to the center of your map
+```mcfunction
+#Template Map
+execute if score #Store 4j.map matches 1 run tp @s x y z
 ```
 
 Please go to `~/setup/freeze/stop.mcfunction`
