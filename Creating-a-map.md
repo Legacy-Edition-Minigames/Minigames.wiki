@@ -119,7 +119,7 @@ Replace `templatemap` with your map folder name
 Replace `1` with your map id
 ```mcfunction
 #Template Map
-execute if score #Store 4j.map matches 1 run function 4jbattle:mapdecider/templatemap/load
+execute if score #templatemap 4j.enablemap matches 1 if score #Store 4j.map matches 1 run function 4jbattle:mapdecider/templatemap/load
 ```
 
 Create a new folder and name it the same as your map folder name
@@ -140,3 +140,4 @@ execute as @a run function 4jbattle:templatemap/join/player
 ##Load timer
 function 4jbattle:game/timer/start/start
 ```
+
