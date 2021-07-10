@@ -124,7 +124,7 @@ execute if score #templatemap 4j.enablemap matches 1 if score #Store 4j.map matc
 
 Go to `~/run.mcfunction`
 
-Replace `templatemp` with your map folder name
+Replace `templatemap` with your map folder name
 
 Replace `1` with your map id
 ```mcfunction
@@ -155,7 +155,7 @@ Enter the `vote` folder.
 
 Go to `~/check.mcfunction`
 
-Replace `templatemp` with your map folder name
+Replace `templatemap` with your map folder name
 
 Replace `id` with your map id
 ```mcfunction
