@@ -116,25 +116,43 @@ Please go to `~/check.mcfunction`
 
 Replace `templatemap` with your map folder name
 
-Replace `1` with your map id
+Replace `id` with your map id
+
+For large only map types
 ```mcfunction
 #Template Map
-execute if score #templatemap 4j.enablemap matches 1 if score #Store 4j.map matches 1 run function 4jbattle:mapdecider/templatemap/load
+execute if score #templatemap 4j.enablemap matches 1 if score #Store 4j.map matches id run function 4jbattle:mapdecider/templatemap/load
+```
+
+For Small/Large
+```mcfunction
+#Template Map
+execute if score #Store 4j.maptype matches 2 if score #templatemap 4j.enablemap matches 1 if score #Store 4j.map matches id run function 4jbattle:mapdecider/templatemap/load
 ```
 
 Go to `~/run.mcfunction`
 
 Replace `templatemap` with your map folder name
 
-Replace `1` with your map id
+Replace `id` with your map id
+
+For large only map types
 ```mcfunction
 #Templatemap
-execute if score #templatemap 4j.enablemap matches 1 if score §aTemplateMap 4j.mapvote = #highestScore 4j.mapvote run scoreboard players set #Store 4j.map 1
+execute if score #templatemap 4j.enablemap matches 1 if score §aTemplateMap 4j.mapvote = #highestScore 4j.mapvote run scoreboard players set #Store 4j.map id
+```
+
+For Small/Large map types
+```mcfunction
+#Templatemap
+execute if score #Store 4j.maptype matches 2 if score #templatemap 4j.enablemap matches 1 if score §aTemplateMap 4j.mapvote = #highestScore 4j.mapvote run scoreboard players set #Store 4j.map id
 ```
 
 Create a new folder and name it the same as your map folder name
 
 Inside this folder, create a file named `load.mcfunction`
+
+If your map has a small version, create a second file named `loadsmall.mcfunction`
 
 Replace `templatemap` with your map folder name
 ```mcfunction
@@ -270,4 +288,8 @@ function 4jbattle:menu/load/host/mapgui
 
 With this, you are *finally* done with the code side of things, you will now need to enter builder mode in LEB
 
-..This is the part where i tell you how, but it doesnt exist yet. Come back later i guess?
+To access Builder Mode, you must be opped on the server, you can do with with `/op` in the server console
+
+Once you are an operator, type `/function 4jbattle:build/start`
+
+It will open a menu to allow you to edit existing maps, to add your own you must manually find a place for them.
