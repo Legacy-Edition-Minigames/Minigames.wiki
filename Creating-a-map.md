@@ -229,7 +229,7 @@ tag @s add votetemplatemap
 
 Please move back to the `functions` directory
 
-Enter the `menu/hosts` directory
+Enter the `menu/load/host` directory
 
 Go to `~/mapgui.mcfunction`
 
