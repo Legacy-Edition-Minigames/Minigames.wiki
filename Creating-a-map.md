@@ -56,16 +56,6 @@ function 4jbattle:game/timer/start/start
 
 Replace `templatemap` with your map folder name
 
-Please go to `~/respawn/mapcheck.mcfunction`
-
-Replace `templatemap` with your map folder name
-
-Replace `1` with your map id
-```mcfunction
-##Respawn in Template Map if it is the selected map
-execute if score #Store 4j.map matches 1 run function 4jbattle:templatemap/join/respawn
-```
-
 Please go to `~/setup/freeze/random/load.mcfunction`
 
 Replace `templatemap` with your map folder name
