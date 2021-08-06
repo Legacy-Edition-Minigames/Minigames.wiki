@@ -98,6 +98,17 @@ Replace `1` with your map id
 execute if score #Store 4j.map matches 1 in 4jbattle:templatemap run function 4jbattle:templatemap/setup/teleport/surround
 ```
 
+Please go to `~/mapreset.mcfunction`
+
+Replace `templatemap` with your map folder name
+
+Replace `id` with your map id
+
+```mcfunction
+#Template Map
+execute if score #Store 4j.map matches id run function 4jbattle:templatemap/setup/reset
+```
+
 Its now time to edit mapdecider
 
 go to `4jbattle/functions/mapdecider`
