@@ -45,7 +45,7 @@ Inside of this new file, copy this into it
 function 4jbattle:game/playerreset
 
 ##Load players into the map
-execute as @a run function 4jbattle:templatemap/join/nextround
+execute as @a in 4jbattle:templatemap run function 4jbattle:templatemap/join/nextround
 
 ##Disable chest timer
 function 4jbattle:game/chests/clear
@@ -65,7 +65,7 @@ Replace `1` with your map id
 Replace `x y z` with the coordinates to the center of your map
 ```mcfunction
 #Template Map
-execute if score #Store 4j.map matches 1 run tp @s x y z
+execute if score #Store 4j.map matches 1 in 4jbattle:templatemap run tp @s x y z
 ```
 
 Please go to `~/setup/freeze/stop.mcfunction`
@@ -85,7 +85,7 @@ Replace `templatemap` with your map folder name
 Replace `1` with your map id
 ```mcfunction
 ##Template Map
-execute if score #Store 4j.map matches 1 run function 4jbattle:templatemap/setup/freeze/surround
+execute if score #Store 4j.map matches 1 in 4jbattle:templatemap run function 4jbattle:templatemap/setup/freeze/surround
 ```
 
 Please go to `~/setup/teleport/surround.mcfunction`
@@ -95,7 +95,7 @@ Replace `templatemap` with your map folder name
 Replace `1` with your map id
 ```mcfunction
 ##Template Map
-execute if score #Store 4j.map matches 1 run function 4jbattle:templatemap/setup/teleport/surround
+execute if score #Store 4j.map matches 1 in 4jbattle:templatemap run function 4jbattle:templatemap/setup/teleport/surround
 ```
 
 Its now time to edit mapdecider
@@ -149,11 +149,11 @@ Replace `templatemap` with your map folder name
 ##Set gamestatus
 scoreboard players set #Store 4j.gamestatus 2
 
-#Reset players
+##Reset players
 function 4jbattle:game/playerreset
 
 ##Load players into the map
-execute as @a run function 4jbattle:templatemap/join/player
+execute as @a in 4jbattle:templatemap run function 4jbattle:templatemap/join/player
 
 ##Load timer
 function 4jbattle:game/timer/start/start
@@ -169,7 +169,7 @@ Replace `id` with your map id
 ```mcfunction
 ##add 1 to TemplateMap's vote count if voted for
 #If user has voted for this map
-execute if score #templatemap 4j.enablemap matches 1 as @a[scores={4j.playermapvote=id},tag=votecavern] run function 4jbattle:mapdecider/vote/error
+execute if score #templatemap 4j.enablemap matches 1 as @a[scores={4j.playermapvote=id},tag=votetemplatemap] run function 4jbattle:mapdecider/vote/error
 #If user hasnt voted for this map yet
 execute if score #templatemap 4j.enablemap matches 1 as @a[scores={4j.playermapvote=id}] run function 4jbattle:mapdecider/vote/add/templatemap
 ```
@@ -238,7 +238,7 @@ go to `~/defaults.mcfunction`
 
 Replace `templatemap` with your map folder name
 ```mcfunction
-#Cavern
+#Template Map
 scoreboard players set #templatemap 4j.enablemap 1
 ```
 
