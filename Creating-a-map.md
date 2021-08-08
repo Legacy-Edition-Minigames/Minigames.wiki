@@ -56,7 +56,7 @@ execute if score #templatemap 4j.enablemap matches 1 if score §aTemplateMap 4j.
 For Small/Large map types
 ```mcfunction
 #Templatemap
-execute if score #Store 4j.maptype matches 2 if score #templatemap 4j.enablemap matches 1 if score §aTemplateMap 4j.mapvote = #highestScore 4j.mapvote run scoreboard players set #Store 4j.map id
+execute if score #Store 4j.maptype matches 2.. if score #templatemap 4j.enablemap matches 1 if score §aTemplateMap 4j.mapvote = #highestScore 4j.mapvote run scoreboard players set #Store 4j.map id
 ```
 
 Enter the `vote` folder.
