@@ -1,29 +1,6 @@
 This guide assumes you have already placed the map inside of the world file, if you have not done that, go do that now.
 
-Open the 4jbattle datapack in your text editor, and copy the template map and rename it to your map name
-
-Once you have done that, go to the following files within your new folder and replace all text mentioning `templatemap` with the name of the map folder
-
-Required for functionality: 
-* `~/setup/freeze/check.mcfunction`
-* `~/setup/freeze/stop.mcfunction`
-* `~/setup/freeze/surround.mcfunction`
-* `~/setup/teleport/check.mcfunction`
-
-Optional for debug mode: 
-* `~/join/player.mcfunction`
-* `~/join/respawn.mcfunction`
-* `~/setup/teleport/surround.mcfunction`
-
-Once that is complete, it is time to put the coordinates in for spawning
-
-For Surround TP:
-* `~/setup/freeze/surround.mcfunction`
-* `~/setup/teleport/surround.mcfunction`
-
-Random TP will be handled later.
-
-Now we can proceed to the game folder.
+Open the 4jbattle datapack in your text editor, and enter the game folder
 
 go to `4jbattle/functions/game`
 
