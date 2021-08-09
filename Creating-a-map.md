@@ -50,13 +50,13 @@ Replace `id` with your map id
 For large only map types
 ```mcfunction
 #Templatemap
-execute if score #templatemap 4j.enablemap matches 1 if score §aTemplateMap 4j.mapvote = #highestScore 4j.mapvote run scoreboard players set #Store 4j.map id
+execute if score #templatemap 4j.enablemap matches 1 if score §a0-0:TemplateMap 4j.mapvote = #highestScore 4j.mapvote run scoreboard players set #Store 4j.map id
 ```
 
 For Small/Large map types
 ```mcfunction
 #Templatemap
-execute if score #Store 4j.maptype matches 2.. if score #templatemap 4j.enablemap matches 1 if score §aTemplateMap 4j.mapvote = #highestScore 4j.mapvote run scoreboard players set #Store 4j.map id
+execute if score #Store 4j.maptype matches 2.. if score #templatemap 4j.enablemap matches 1 if score §a0-0:TemplateMap 4j.mapvote = #highestScore 4j.mapvote run scoreboard players set #Store 4j.map id
 ```
 
 Enter the `vote` folder.
@@ -79,7 +79,7 @@ go to `~/load.mcfunction`
 Replace `templatemap` with your map name
 ```mcfunction
 #Template Map
-execute if score #templatemap 4j.enablemap matches 1 run scoreboard players set §aTemplateMap 4j.mapvote 0
+execute if score #templatemap 4j.enablemap matches 1 run scoreboard players set §a0-0:TemplateMap 4j.mapvote 0
 ```
 
 go to `~/rmoldvote.mcfunction`
@@ -87,7 +87,7 @@ go to `~/rmoldvote.mcfunction`
 Replace `templatemap` with your map name
 ```mcfunction
 ##Remove TemplateMap map vote
-execute if entity @s[tag=votetemplatemap] run scoreboard players remove §aTemplateMap 4j.mapvote 1
+execute if entity @s[tag=votetemplatemap] run scoreboard players remove §a0-0:TemplateMap 4j.mapvote 1
 ```
 
 go to `~/tagreset.mcfunction`
@@ -105,7 +105,7 @@ Create a new file and name it `templatemap.mcfunction` (Replace `templatemap` wi
 Replace `templatemap` with your map name
 ```mcfunction
 ##Add vote
-scoreboard players add §aTemplateMap 4j.mapvote 1
+scoreboard players add §a0-0:TemplateMap 4j.mapvote 1
 
 ##Remove previous vote if it exists
 function 4jbattle:mapdecider/vote/rmoldvote
