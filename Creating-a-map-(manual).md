@@ -107,11 +107,8 @@ Replace `templatemap` with your map name
 ##Add vote
 scoreboard players add §a0-0:TemplateMap 4j.mapvote 1
 
-##Remove previous vote if it exists
-function 4jbattle:mapdecider/vote/rmoldvote
-
-##Remove previous vote tags
-function 4jbattle:mapdecider/vote/tagreset
+##Run global vote commands
+function 4jbattle:mapdecider/vote/add/global
 
 ##Mark as voted
 tag @s add votetemplatemap
