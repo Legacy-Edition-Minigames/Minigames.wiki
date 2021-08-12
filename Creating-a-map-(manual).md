@@ -193,6 +193,14 @@ scoreboard players remove #Store 4j.mapcount 1
 function 4jbattle:menu/load/host/mapgui
 ```
 
+Now, head all the way back up to `4jbattle/data/4jbattle`
+
+Enter `~/loot_tables`
+
+Open `maprandom.json`
+
+Increase the number next to `"max": ` by 1
+
 With this, you are *finally* done with the code side of things, you will now need to enter builder mode in LEB
 
 To access Builder Mode, you must be opped on the server, you can do with with `/op` in the server console
