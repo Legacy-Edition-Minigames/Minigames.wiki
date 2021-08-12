@@ -41,7 +41,7 @@ Its now time to edit mapdecider
 
 go to `4jbattle/functions/mapdecider`
 
-Go to `~/run.mcfunction`
+Go to `~/findhighest.mcfunction`
 
 Replace `templatemap` with your map name
 
@@ -57,6 +57,26 @@ For Small/Large map types
 ```mcfunction
 #Templatemap
 execute if score #Store 4j.maptype matches 2.. if score #templatemap 4j.enablemap matches 1 if score §a0-0:TemplateMap 4j.mapvote = #highestScore 4j.mapvote run scoreboard players set #Store 4j.map id
+```
+
+Go to `~/randommap.mcfunction`
+
+Replace `templatemap` with your map name
+
+Replace `id` with your map id
+
+Replace `voteid` with your map vote id
+
+For large only map types
+```mcfunction
+#Templatemap
+execute if score #templatemap 4j.enablemap matches 1 if score #Store 4j.maprandom matches voteid run scoreboard players set #Store 4j.map id
+```
+
+For Small/Large map types
+```mcfunction
+#Templatemap
+execute if score #Store 4j.maptype matches 1 if score #templatemap 4j.enablemap matches 1 if score #Store 4j.maprandom matches 6 run scoreboard players set #Store 4j.map id
 ```
 
 Enter the `vote` folder.
