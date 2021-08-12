@@ -199,7 +199,7 @@ Enter `~/loot_tables`
 
 Open `maprandom.json`
 
-Increase the number next to `"max": `  by 1
+Increase the number next to `"max":` by 1
 
 With this, you are *finally* done with the code side of things, you will now need to enter builder mode in LEB
 
