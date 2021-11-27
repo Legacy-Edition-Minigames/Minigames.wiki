@@ -26,7 +26,7 @@ Replace `x y z` with the coordinates to the center of your map
 execute if score #Store 4j.map matches id in 4jbattle:templatemap run tp @s x y z
 ```
 
-Please go to `~/mapreset/run.mcfunction`
+Please go to `~/mapreset/new.mcfunction`
 
 Replace `templatemap` with your map name
 
