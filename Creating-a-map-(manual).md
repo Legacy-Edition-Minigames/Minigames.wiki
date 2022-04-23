@@ -4,16 +4,6 @@ Open the 4jbattle datapack in your text editor, and enter the game folder
 
 go to `4jbattle/functions/game`
 
-From here, go to `~/nextround.mcfunction`
-
-Replace `templatemap` with your map name
-
-Replace `1` with your map id
-```mcfunction
-##Load templatemap
-execute if score #Store 4j.map matches 1 in 4jbattle:templatemap run function 4jbattle:game/setup/teleport/check
-```
-
 Please go to `~/setup/teleport/load.mcfunction`
 
 Replace `templatemap` with your map name
@@ -22,8 +12,15 @@ Replace `id` with your map id
 
 Replace `x y z` with the coordinates to the center of your map
 ```mcfunction
-#Template Map
-execute if score #Store 4j.map matches id in 4jbattle:templatemap run tp @s x y z
+##Template Map
+#Small
+execute if score #Store 4j.map matches id if score #Store 4j.maptype matches 1 in 4jbattle:templatemap_small run tp @s x y z
+#Large
+execute if score #Store 4j.map matches id if score #Store 4j.maptype matches 2 in 4jbattle:templatemap run tp @s x y z
+#Large+
+execute if score #Store 4j.map matches id if score #Store 4j.maptype matches 4 in 4jbattle:templatemap_largeplus run tp @s x y z
+#Remastered
+execute if score #Store 4j.map matches id if score #Store 4j.maptype matches 3 in 4jbattle:templatemap_remastered run tp @s x y z
 ```
 
 Please go to `~/mapreset/new.mcfunction`
@@ -33,8 +30,15 @@ Replace `templatemap` with your map name
 Replace `id` with your map id
 
 ```mcfunction
-#Template Map
-execute if score #Store 4j.map matches id in 4jbattle:templatemap run function 4jbattle:game/mapreset/templatemap
+##Template Map
+#Small
+execute if score #Store 4j.map matches id if score #Store 4j.maptype matches 1 in 4jbattle:templatemap_small run function 4jbattle:game/mapreset/templatemap_small
+#Large
+execute if score #Store 4j.map matches id if score #Store 4j.maptype matches 2 in 4jbattle:templatemap run function 4jbattle:game/mapreset/templatemap
+#Large+
+execute if score #Store 4j.map matches id if score #Store 4j.maptype matches 4 in 4jbattle:templatemap_largeplus run function 4jbattle:game/mapreset/templatemap_largeplus
+#Remastered
+execute if score #Store 4j.map matches id if score #Store 4j.maptype matches 3 in 4jbattle:templatemap_remastered run function 4jbattle:game/mapreset/templatemap_remastered
 ```
 
 Its now time to edit mapdecider
@@ -47,16 +51,9 @@ Replace `templatemap` with your map name
 
 Replace `id` with your map id
 
-For large only map types
 ```mcfunction
-#Templatemap
-execute if score #templatemap 4j.enablemap matches 1 if score §a0-0:TemplateMap 4j.mapvote = #highestScore 4j.mapvote run scoreboard players set #Store 4j.map id
-```
-
-For Small/Large map types
-```mcfunction
-#Templatemap
-execute if score #Store 4j.maptype matches 2.. if score #templatemap 4j.enablemap matches 1 if score §a0-0:TemplateMap 4j.mapvote = #highestScore 4j.mapvote run scoreboard players set #Store 4j.map id
+#Template Map
+execute if score #TemplateMap 4j.enablemap matches 1 if score §a0-1:TemplateMap 4j.mapvote = #highestScore 4j.mapvote run scoreboard players set #Store 4j.map id
 ```
 
 Go to `~/randommap.mcfunction`
@@ -67,16 +64,9 @@ Replace `id` with your map id
 
 Replace `voteid` with your map vote id
 
-For large only map types
 ```mcfunction
-#Templatemap
-execute if score #templatemap 4j.enablemap matches 1 if score #Store 4j.maprandom matches voteid run scoreboard players set #Store 4j.map id
-```
-
-For Small/Large map types
-```mcfunction
-#Templatemap
-execute if score #Store 4j.maptype matches 1 if score #templatemap 4j.enablemap matches 1 if score #Store 4j.maprandom matches 6 run scoreboard players set #Store 4j.map id
+#Template Map
+execute if score #TemplateMap 4j.enablemap matches 1 if score #Store 4j.maprandom matches id run scoreboard players set #Store 4j.map id
 ```
 
 Enter the `vote` folder.
