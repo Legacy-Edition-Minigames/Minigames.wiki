@@ -45,6 +45,15 @@ Its now time to edit mapdecider
 
 go to `4jbattle/functions/mapdecider`
 
+Go to `~/loadenabled.mcfunction`
+
+Replace `templatemap` with your map name
+
+```mcfunction
+#TemplateMap
+scoreboard players operation #TemplateMap 4j.enablemap = #TemplateMap 4j.setenablemap
+```
+
 Go to `~/findhighest.mcfunction`
 
 Replace `templatemap` with your map name
@@ -136,9 +145,9 @@ the values for the trigger commands is dependent on how many maps are installed,
 ```mcfunction
 ##TemplateMap
 #Enabled
-execute if score #templatemap 4j.enablemap matches 1 run tellraw @s ["",{"text":"[","color":"blue","clickEvent":{"action":"run_command","value":"/trigger 4j.gamecfg set 17"}},{"text":"✔","color":"green","clickEvent":{"action":"run_command","value":"/trigger 4j.gamecfg set 17"}},{"text":"] Template Map","color":"blue","clickEvent":{"action":"run_command","value":"/trigger 4j.gamecfg set 17"}}]
+execute if score #templatemap 4j.setenablemap matches 1 run tellraw @s ["",{"text":"[","color":"blue","clickEvent":{"action":"run_command","value":"/trigger 4j.gamecfg set 17"}},{"text":"✔","color":"green","clickEvent":{"action":"run_command","value":"/trigger 4j.gamecfg set 17"}},{"text":"] Template Map","color":"blue","clickEvent":{"action":"run_command","value":"/trigger 4j.gamecfg set 17"}}]
 #Disabled
-execute if score #templatemap 4j.enablemap matches 0 run tellraw @s ["",{"text":"[","color":"blue","clickEvent":{"action":"run_command","value":"/trigger 4j.gamecfg set 18"}},{"text":"❌","color":"red","clickEvent":{"action":"run_command","value":"/trigger 4j.gamecfg set 18"}},{"text":"] Template Map","color":"blue","clickEvent":{"action":"run_command","value":"/trigger 4j.gamecfg set 18"}}]
+execute if score #templatemap 4j.setenablemap matches 0 run tellraw @s ["",{"text":"[","color":"blue","clickEvent":{"action":"run_command","value":"/trigger 4j.gamecfg set 18"}},{"text":"❌","color":"red","clickEvent":{"action":"run_command","value":"/trigger 4j.gamecfg set 18"}},{"text":"] Template Map","color":"blue","clickEvent":{"action":"run_command","value":"/trigger 4j.gamecfg set 18"}}]
 ```
 
 go to `~/defaults.mcfunction`
@@ -146,7 +155,7 @@ go to `~/defaults.mcfunction`
 Replace `templatemap` with your map name
 ```mcfunction
 #Template Map
-scoreboard players set #templatemap 4j.enablemap 1
+scoreboard players set #templatemap 4j.setenablemap 1
 ```
 
 Within `~/defaults.mcfunction`, make sure to increase the `mapcount` score to match the number of maps installed
@@ -162,7 +171,7 @@ Replace `templatemap` with your map name
 `enable.mcfunction`
 ```mcfunction
 ##Enable map
-scoreboard players set #templatemap 4j.enablemap 1
+scoreboard players set #templatemap 4j.setenablemap 1
 
 ##Increase mapcount
 scoreboard players add #Store 4j.mapcount 1
@@ -174,7 +183,7 @@ function 4jbattle:menu/load/host/mapgui
 `disable.mcfunction`
 ```mcfunction
 ##Disable map
-scoreboard players set #templatemap 4j.enablemap 0
+scoreboard players set #templatemap 4j.setenablemap 0
 
 ##Decrease mapcount
 scoreboard players remove #Store 4j.mapcount 1
