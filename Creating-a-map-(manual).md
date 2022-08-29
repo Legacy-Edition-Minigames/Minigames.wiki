@@ -14,16 +14,16 @@ Replace `x y z` with the coordinates to the center of your map
 ```mcfunction
 ##Template Map
 #Small
-execute if score #Store 4j.map matches id if score #Store 4j.maptype matches 1 in 4jbattle:templatemap_small run tp @s x y z
+execute if score #Store 4j.map matches id if score #Store 4j.maptype matches 1 in 4jbattle:arena run tp @s x y z
 #Large
-execute if score #Store 4j.map matches id if score #Store 4j.maptype matches 2 in 4jbattle:templatemap run tp @s x y z
+execute if score #Store 4j.map matches id if score #Store 4j.maptype matches 2 in 4jbattle:arena run tp @s x y z
 #Large+
-execute if score #Store 4j.map matches id if score #Store 4j.maptype matches 4 in 4jbattle:templatemap_largeplus run tp @s x y z
+execute if score #Store 4j.map matches id if score #Store 4j.maptype matches 4 in 4jbattle:arena run tp @s x y z
 #Remastered
-execute if score #Store 4j.map matches id if score #Store 4j.maptype matches 3 in 4jbattle:templatemap_remastered run tp @s x y z
+execute if score #Store 4j.map matches id if score #Store 4j.maptype matches 3 in 4jbattle:arena run tp @s x y z
 ```
 
-Please go to `~/mapreset/new.mcfunction`
+Please go to `~/setup/load.mcfunction`
 
 Replace `templatemap` with your map name
 
@@ -32,13 +32,13 @@ Replace `id` with your map id
 ```mcfunction
 ##Template Map
 #Small
-execute if score #Store 4j.map matches id if score #Store 4j.maptype matches 1 in 4jbattle:templatemap_small run function 4jbattle:game/mapreset/templatemap_small
+execute if score #Store 4j.map matches id if score #Store 4j.maptype matches 1 run dimensionloader prepareDimension 4jbattle:arena 4jbattle:templatemap_small  4jbattle:game/resource/dimensionloaded
 #Large
-execute if score #Store 4j.map matches id if score #Store 4j.maptype matches 2 in 4jbattle:templatemap run function 4jbattle:game/mapreset/templatemap
+execute if score #Store 4j.map matches id if score #Store 4j.maptype matches 2 run dimensionloader prepareDimension 4jbattle:arena 4jbattle:templatemap  4jbattle:game/resource/dimensionloaded
 #Large+
-execute if score #Store 4j.map matches id if score #Store 4j.maptype matches 4 in 4jbattle:templatemap_largeplus run function 4jbattle:game/mapreset/templatemap_largeplus
+execute if score #Store 4j.map matches id if score #Store 4j.maptype matches 4 run dimensionloader prepareDimension 4jbattle:arena 4jbattle:templatemap_largeplus  4jbattle:game/resource/dimensionloaded
 #Remastered
-execute if score #Store 4j.map matches id if score #Store 4j.maptype matches 3 in 4jbattle:templatemap_remastered run function 4jbattle:game/mapreset/templatemap_remastered
+execute if score #Store 4j.map matches id if score #Store 4j.maptype matches 3 run dimensionloader prepareDimension 4jbattle:arena 4jbattle:templatemap_remastered  4jbattle:game/resource/dimensionloaded
 ```
 
 Its now time to edit mapdecider
